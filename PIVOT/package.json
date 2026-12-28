@@ -1,1 +1,0 @@
-{"name":"pivot-daily-planner","private":true,"type":"module","scripts":{"test":"node --test scheduler.test.js"}}
