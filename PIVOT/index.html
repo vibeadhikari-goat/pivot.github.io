@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIVOT — Daily planner</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◩</span> PIVOT <span class="brand-divider"></span><span class="brand-sub">Daily planner</span></div><div class="header-actions"><button id="backup" class="quiet">Backup</button><button id="settings" class="quiet">Day settings</button></div></header>
+<main>
+<section class="intro"><div class="eyebrow"><span class="dot"></span> YOUR DAILY PLAN</div><h1 id="dateTitle"></h1><p>Make room for real life. Your day can move with you.</p></section>
+<section class="timeline-panel">
+<div class="panel-head"><div><div class="eyebrow">SCHEDULE</div><h2>Day timeline</h2></div><button id="add" class="primary">＋ Add task</button></div>
+<div class="legend"><span><i class="swatch work"></i> Working <small>Flexible</small></span><span><i class="swatch pillar"></i> Pillar <small>Fixed time</small></span><span class="now-key"><i></i> Now</span></div>
+<div class="scroll" id="scroll"><div id="timeline"></div></div>
+<div id="empty" hidden>No tasks yet. Add a task to start planning your day.</div>
+<div class="panel-foot"><span id="summary"></span><span> Select a block to edit</span></div>
+</section>
+<section class="shift-panel"><div class="shift-top"><div><div class="eyebrow">ADAPT YOUR DAY</div><h2>Running late?</h2><p>Shift flexible tasks around your fixed commitments.</p></div><button id="undo" class="secondary" disabled>↶ Undo</button></div>
+<div class="range-head"><label for="shift">Day shift</label><strong id="shiftValue">0 min</strong></div>
+<input id="shift" type="range" min="0" max="240" step="5" value="0"><div class="range-label"><span>On time</span><span>+4 hours</span></div>
+<div class="shift-bottom"><span id="previewText">Move the slider to preview an adjustment.</span><button id="apply" class="primary" disabled>Apply shift</button></div></section>
+<section class="list-panel"><div class="panel-head"><div><div class="eyebrow">TASK DETAILS</div><h2>Plan for the day</h2></div></div><div id="taskList"></div></section>
+<footer> PIVOT <span>·</span> Personal planner · Saved on this device</footer>
+</main>
+<dialog id="editor"><form id="taskForm"><h2 id="editorTitle">Add task</h2><label>Task name<input name="name" required maxlength="80"></label><label>Type<select name="type"><option value="work">Working · flexible</option><option value="pillar">Pillar · fixed</option></select></label><div class="fields"><label>Start time<input name="start" type="time" required></label><label>Duration (minutes)<input name="duration" type="number" min="5" max="1440" step="5" required></label></div><label>Description (optional)<textarea name="description" rows="3"></textarea></label><label class="check"><input name="done" type="checkbox"> Completed</label><p class="error" id="formError" role="alert"></p><div class="actions"><button type="button" id="delete" class="secondary">Delete</button><span></span><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary">Save task</button></div></form></dialog>
+<dialog id="settingsDialog"><form id="settingsForm"><h2>Day settings</h2><label>Wake-up time<input id="wake" type="time" required></label><p class="error" id="settingsError"></p><div class="actions"><button type="button" class="secondary" id="settingsCancel">Cancel</button><button class="primary">Save settings</button></div></form></dialog>
+<dialog id="backupDialog"><div class="backup-content"><h2>Plan backup</h2><p>Download today’s plan or restore a backup from another device.</p><button id="exportPlan" class="primary">Download backup</button><label class="file-label">Restore backup<input id="importPlan" type="file" accept=".json,application/json"></label><p id="backupMessage" role="status"></p><button id="backupClose" class="secondary">Close</button></div></dialog>
+<script type="module" src="app.js"></script></body></html>
